@@ -4,9 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TO-DO list App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <script src="script.jss"></script>
+    <div class="container">
+        <div class="to-do-app">
+            <h1>Just-Do-It Application</h1>
+            <form class="input-area">
+                <input type="text" id="task-input" placeholder="Add a new Task..."
+                <button type="submit" id="add-task-btn"><i class="fa-solid fa-plus"></i></button>
+            </form>
+            <div class="todos-container">
+                <ul id="task-list"></ul>
+                <img class ="empty-image" src="./images/empty.jfif" alt="empty">
+            </div>
+        </div>
+    </div>
+
 </body>
+<script src="script.js"></script>
+
 </html>
