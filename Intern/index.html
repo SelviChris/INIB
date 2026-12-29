@@ -4,9 +4,242 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TO-DO list App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <script src="script.jss"></script>
+    <div class="container">
+        <div class="todo-app">
+            <div class="app-heading">
+            <h1>To Do Lists</h1>
+
+            <button type="button" id="settings-btn" title="Appearance Settings">
+            <i class="fa-solid fa-gear"></i>
+            </button>
+        </div>
+        <section id="settings-panel" hidden>
+
+    <h2>Personalize Your App</h2>
+
+    <!-- Theme -->
+    <div class="setting-item">
+        <label for="theme-select">Choose Theme</label>
+        <select id="theme-select">
+            <option value="light">Light Mode</option>
+            <option value="dark">Dark Mode</option>
+        </select>
+    </div>
+
+    <!-- Wallpaper -->
+    <div class="setting-item">
+        <label for="wallpaper-select">Choose Wallpaper</label>
+        <select id="wallpaper-select">
+            <option value="default">Default</option>
+            <option value="lavender">Lavender</option>
+            <option value="ocean">Ocean</option>
+            <option value="sunset">Sunset</option>
+            <option value="forest">Forest</option>
+        </select>
+    </div>
+
+    <!-- Custom Wallpaper -->
+    <div class="setting-item">
+        <label for="wallpaper-upload">Upload Your Own Wallpaper</label>
+        <input
+            type="file"
+            id="wallpaper-upload"
+            accept="image/png,image/jpeg,image/webp"
+        >
+        <small>Supported: JPG, PNG, WebP (maximum 5 MB)</small>
+    </div>
+
+    <!-- Card Transparency -->
+    <div class="setting-item">
+        <label for="card-opacity">
+            Card Transparency: <span id="opacity-value">25%</span>
+        </label>
+        <input
+            type="range"
+            id="card-opacity"
+            min="5"
+            max="80"
+            value="25"
+        >
+    </div>
+
+    <!-- Wallpaper Size -->
+    <div class="setting-item">
+        <label for="wallpaper-fit">Wallpaper Size</label>
+        <select id="wallpaper-fit">
+            <option value="cover">Cover</option>
+            <option value="contain">Contain</option>
+            <option value="auto">Original Size</option>
+        </select>
+    </div>
+
+    <!-- Reset -->
+    <button type="button" id="reset-settings">
+        Reset Appearance
+    </button>
+
+</section>
+            <div class="stat-container">
+                <div class="details">
+                    <h3>We did It !!</h3>
+                    <div id="progressbar">
+                        <div id="progress"></div>
+                    </div>
+                </div>
+                <div class="stats-number">
+                    <p id="numbers">0 / 0</p>
+                </div>
+            </div>
+            <form class="input-area">
+                <input
+                    type="text"
+                    id="task-input"
+                    placeholder="Add a new task...">
+                    <div class="task-options">
+                    <input type="date" id="task-due-date" title="Select due date">
+
+                <select id="task-priority">
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+                <button type="submit" id="add-task-btn">
+                <i class="fa-solid fa-plus"></i>
+                </button>
+            </form>
+            <!-- Search -->
+<div class="search-area">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input
+        type="text"
+        id="search-input"
+        placeholder="Search your tasks..."
+    >
+</div>
+
+<!-- Calendar View Button -->
+<button type="button" id="calendar-toggle-btn">
+    <i class="fa-solid fa-calendar-days"></i>
+    Calendar View
+</button>
+
+<button type="button" id="enable-reminders-btn">
+    <i class="fa-solid fa-bell"></i>
+    Enable Reminders
+</button>
+
+<!-- Calendar Section -->
+<section id="calendar-panel" hidden>
+
+    <div class="calendar-header">
+        <button type="button" id="prev-month">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <h2 id="calendar-month-year"></h2>
+
+        <button type="button" id="next-month">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <div class="calendar-weekdays">
+        <span>Sun</span>
+        <span>Mon</span>
+        <span>Tue</span>
+        <span>Wed</span>
+        <span>Thu</span>
+        <span>Fri</span>
+        <span>Sat</span>
+    </div>
+
+    <div id="calendar-days" class="calendar-days"></div>
+
+    <div class="calendar-task-section">
+        <h3 id="selected-date-heading">Tasks</h3>
+        <div id="calendar-task-list"></div>
+    </div>
+
+</section>
+
+<!-- Task Filters -->
+<div class="filter-container">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="pending">Pending</button>
+    <button class="filter-btn" data-filter="completed">Completed</button>
+    <button class="filter-btn" data-filter="high">High</button>
+    <button class="filter-btn" data-filter="medium">Medium</button>
+    <button class="filter-btn" data-filter="low">Low</button>
+    <button class="filter-btn" data-filter="overdue">Overdue</button>
+    <button class="filter-btn" data-filter="upcoming">Upcoming</button>
+</div>
+
+<div class="todos-container">
+    <ul id="task-list"></ul>
+    <img class="empty-image" src="./images/empty.jfif" alt="empty">
+    <p id="no-results" hidden>No matching tasks found!</p>
+</div>
+        </div>
+    </div>
+
+    <!-- Undo Delete Notification-->
+     <div id="undo-toast" class="undo-toast">
+        <span> <i class="fa-solid fa-trash-can-arrow-up"></i> Task deleted</span>
+        <button type="button" id="undo-delete-btn">UNDO</button>
+     </div>
+    <!-- Custom Reset Confirmation Modal -->
+<div id="reset-modal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-icon">
+            <i class="fa-solid fa-rotate-left"></i>
+        </div>
+
+        <h2>Reset Appearance?</h2>
+
+        <p>
+            Are you sure you want to reset your theme and wallpaper
+            to the default settings?
+        </p>
+
+        <div class="modal-actions">
+            <button id="cancel-reset" class="cancel-btn">
+                Cancel
+            </button>
+
+            <button id="confirm-reset" class="confirm-btn">
+                Yes, Reset
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Custom Success Toast -->
+<div id="success-toast" class="success-toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span>Appearance reset successfully!</span>
+</div>
+<!-- CUSTOM TASK REMINDER -->
+<div id="reminder-toast" class="reminder-toast">
+    <div class="reminder-icon">
+        <i class="fa-solid fa-bell"></i>
+    </div>
+
+    <div class="reminder-content">
+        <h4 id="reminder-title">Task Due Today!</h4>
+        <p id="reminder-message"></p>
+    </div>
+
+    <button id="close-reminder" type="button">
+        <i class="fa-solid fa-xmark"></i>
+    </button>
+</div>
 </body>
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@hiseb/confetti@2.2.0/dist/confetti.min.js"></script>
+
 </html>
