@@ -4,6 +4,20 @@ A simple and interactive task management application built using HTML, CSS and J
 
 ## Features
 
+## Screenshots
+
+### Main Dashboard
+![Main Dashboard](screenshots/dashboard.png)
+
+### Calendar View
+![Calendar View](screenshots/calendar.png)
+
+### Dark Theme
+![Dark Theme](screenshots/dark-theme.png)
+
+### Task Reminders
+![Task Reminders](screenshots/reminders.png)
+
 ### Task Management
 - Add new tasks.
 - Edit and delete tasks.
